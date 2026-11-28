@@ -22,7 +22,9 @@ import sys
 DATA_FILE = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "data", "vehicles.csv"
 )
-CHART_FILE = "vehicles.png"
+CHART_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "charts", "vehicles.png"
+)
 PROJECT_TO = 2050
 
 
@@ -117,6 +119,7 @@ def main():
     plt.ylabel("Vehicles (millions)")
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
+    os.makedirs(os.path.dirname(CHART_FILE), exist_ok=True)
     plt.savefig(CHART_FILE, dpi=150)
     print("\nChart saved to %s" % CHART_FILE)
     return 0
